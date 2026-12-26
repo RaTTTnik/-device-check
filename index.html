@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Device Check</title>
+<style>
+body{background:#0b1020;color:#fff;font:16px Arial;padding:20px}
+main{max-width:600px;margin:auto}
+.card{background:#19243a;padding:18px;border-radius:15px}
+.row{padding:12px 0;border-bottom:1px solid #39445a}
+span{color:#aab4ca}
+button{padding:14px;border:0;border-radius:10px;margin-top:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>Device Check</h1>
+<p>Диагностика устройства</p>
+<div class="card" id="data">Загрузка...</div>
+<button onclick="copy()">Скопировать отчёт</button>
+</main>
+<script>
+const ua=navigator.userAgent;
+const os=/iPhone|iPad/.test(ua)?"iOS":
+/Android/i.test(ua)?"Android":"Другая ОС";
+const version=(ua.match(/Android ([\d.]+)/)||ua.match(/OS ([\d_]+)/)||[])[1]||"Неизвестна";
+const browser=/Edg/.test(ua)?"Edge":
+/Firefox/.test(ua)?"Firefox":
+/Chrome/.test(ua)?"Chrome":
+/Safari/.test(ua)?"Safari":"Другой";
+const info={
+"Производитель":/iPhone|iPad/.test(ua)?"Apple":
+/Samsung/i.test(ua)?"Samsung":"Не определён",
+"Модель":"Браузер может скрывать точную модель",
+"Операционная система":os,
+"Версия ОС":version.replaceAll("_","."),
+"Браузер":browser,
+"Экран":screen.width+" × "+screen.height,
+"Язык":navigator.language,
+"Часовой пояс":Intl.DateTimeFormat().resolvedOptions().timeZone,
+"User-Agent":ua
+};
+document.getElementById("data").innerHTML=
+Object.entries(info).map(([k,v])=>
+`<div class="row"><span>${k}:</span><br>${v}</div>`).join("");
+function copy(){
+navigator.clipboard.writeText(
+Object.entries(info).map(([k,v])=>k+": "+v).join("\n")
+).then(()=>alert("Отчёт скопирован"));
+}
+</script>
+</body>
+</html>
